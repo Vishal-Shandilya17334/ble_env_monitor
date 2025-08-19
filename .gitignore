@@ -1,0 +1,18 @@
+# Ignore build output
+build/
+
+# Ignore config file (can be regenerated)
+sdkconfig
+sdkconfig.old
+
+# Ignore logs
+*.log
+
+# Ignore compiler generated files
+*.bin
+*.elf
+*.map
+
+# Ignore OS junk files
+.DS_Store
+Thumbs.db
