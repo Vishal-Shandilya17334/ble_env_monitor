@@ -559,6 +559,16 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
+  include("C:/ESP32_Projects/ble_env_monitor/build/esp-idf/ble_env_service/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("C:/ESP32_Projects/ble_env_monitor/build/esp-idf/sensor_sim/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
   include("C:/ESP32_Projects/ble_env_monitor/build/esp-idf/main/cmake_install.cmake")
 endif()
 
