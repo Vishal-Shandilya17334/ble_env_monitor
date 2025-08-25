@@ -3,43 +3,26 @@
 #include "freertos/task.h"
 #include "esp_log.h"
 
-#include "sensor_sim.h"
 #include "ble_env_service.h"
+#include "sensor_sim.h"
 
-static const char *TAG = "APP";
-
-static void publisher_task(void *arg)
-{
-    while (1) {
-        // Read simulated values (centi-units)
-        int16_t temp_centi = sensor_sim_get_temperature_centi();   // e.g., 2500 = 25.00°C
-        uint16_t hum_centi = sensor_sim_get_humidity_centi();      // e.g., 6000 = 60.00%
-
-        // Push to BLE service (updates attribute value + notify if subscribed)
-        ble_env_set_values(temp_centi, hum_centi);
-
-        ESP_LOGI(TAG, "Updated: Temp=%d (%.2f °C), Hum=%u (%.2f %%)",
-                 temp_centi, temp_centi / 100.0f,
-                 hum_centi, hum_centi / 100.0f);
-
-        vTaskDelay(pdMS_TO_TICKS(2000)); // every 2 seconds
-    }
-}
+static const char *TAG = "APP_MAIN";
 
 void app_main(void)
 {
-    ESP_LOGI(TAG, "Project BLE_ENV_MONITOR started!");
+    ESP_ERROR_CHECK(ble_env_service_init());
+    ESP_LOGI(TAG, "Started BLE service, advertising Environmental Sensing");
 
-    // Start sensor simulator
-    sensor_sim_init();
+    // Periodically simulate new measurements and push to BLE
+    while (1) {
+        int16_t t = sensor_sim_get_temperature_centi();  // e.g., 2500 = 25.00°C
+        uint16_t h = sensor_sim_get_humidity_centi();    // e.g., 6000 = 60.00%
 
-    // Start BLE GATT server (Environmental Sensing Service)
-    esp_err_t err = ble_env_service_init();
-    if (err != ESP_OK) {
-        ESP_LOGE(TAG, "BLE init failed: %s", esp_err_to_name(err));
-        return;
+        ble_env_update_values(t, h);
+
+        // Log for debugging
+        ESP_LOGI(TAG, "Temp=%d.%02d C, Humi=%d.%02d %%", t/100, abs(t%100), h/100, h%100);
+
+        vTaskDelay(pdMS_TO_TICKS(2000)); // every 2 seconds
     }
-
-    // Periodically publish values
-    xTaskCreate(publisher_task, "publisher_task", 4096, NULL, 5, NULL);
 }

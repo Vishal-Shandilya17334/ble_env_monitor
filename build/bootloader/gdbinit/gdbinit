@@ -1,2 +1,0 @@
-source C:/ESP32_Projects/ble_env_monitor/build/bootloader/gdbinit/symbols
-source C:/ESP32_Projects/ble_env_monitor/build/bootloader/gdbinit/connect

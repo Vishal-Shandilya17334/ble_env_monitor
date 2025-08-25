@@ -1,9 +1,14 @@
 #pragma once
 #include <stdint.h>
 
-// Initialize simulator (starts a FreeRTOS task to update values)
-void sensor_sim_init(void);
+/**
+ * Returns a pseudo-random temperature in 0.01 °C units.
+ * Example: 2500 = 25.00°C
+ */
+int16_t sensor_sim_get_temperature_centi(void);
 
-// Read current simulated values (centi-units)
-int16_t  sensor_sim_get_temperature_centi(void); // int16, 0.01°C
-uint16_t sensor_sim_get_humidity_centi(void);    // uint16, 0.01%
+/**
+ * Returns a pseudo-random humidity in 0.01 % units.
+ * Example: 6000 = 60.00%
+ */
+uint16_t sensor_sim_get_humidity_centi(void);
